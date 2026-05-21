@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mockup 06 - Onay Inbox Sade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #17345f;
+      --blue: #2e5ba8;
+      --gold: #e8a020;
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --line: #dfe6f2;
+      --text: #1f2937;
+      --muted: #6b778a;
+      --green: #207a59;
+      --amber: #b77812;
+      --red: #b94b4b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+    }
+
+    .sidebar {
+      background: var(--navy);
+      color: #fff;
+      padding: 24px 18px;
+      display: grid;
+      align-content: start;
+      gap: 24px;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 19px;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+
+    .brand span {
+      color: #c4d1e4;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .nav {
+      display: grid;
+      gap: 8px;
+    }
+
+    .nav a {
+      color: #dce7f6;
+      text-decoration: none;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .nav a.active {
+      background: rgba(255,255,255,0.13);
+      color: #fff;
+    }
+
+    .main {
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 28px;
+      letter-spacing: -0.04em;
+    }
+
+    .hero p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-family: "Poppins", sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--navy);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid var(--line);
+    }
+
+    button.red {
+      background: #fff0f0;
+      color: var(--red);
+      border: 1px solid #f2caca;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 15px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .stat small {
+      color: var(--muted);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 800;
+    }
+
+    .stat strong {
+      color: var(--navy);
+      font-size: 28px;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip, .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 6px 9px;
+      background: #eaf1ff;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .chip {
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .chip.active { color: var(--navy); background: #eaf1ff; }
+    .badge.green { color: var(--green); background: #eaf8f2; }
+    .badge.amber { color: var(--amber); background: #fff5df; }
+    .badge.red { color: var(--red); background: #fff0f0; }
+
+    .suggestions {
+      display: grid;
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .suggestion {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fbfdff;
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .suggestion-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .suggestion h3 {
+      margin: 0 0 4px;
+      color: var(--text);
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .suggestion p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+      font-weight: 600;
+    }
+
+    .suggestion-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      padding: 11px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .field small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .field strong {
+      color: var(--text);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .audit-list {
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .audit {
+      display: grid;
+      gap: 5px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #fbfdff;
+    }
+
+    .audit strong {
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    .audit span {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 1100px) {
+      .page { grid-template-columns: 1fr; }
+      .grid, .stats { grid-template-columns: 1fr; }
+      .hero { flex-direction: column; }
+      .suggestion-body { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <aside class="sidebar">
+      <div class="brand"><strong>Serkan Gül Sistemi</strong><span>Onay ve denetim merkezi</span></div>
+      <nav class="nav">
+        <a href="#">Dashboard</a>
+        <a href="#">Müşteriler</a>
+        <a class="active" href="#">Öneriler</a>
+        <a href="#">Raporlar</a>
+        <a href="#">Audit</a>
+        <a href="#">Ayarlar</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">AI ve mail kaynaklı işler</div>
+          <h1>Öneriler Inbox</h1>
+          <p>AI aksiyon alır, Serkan son kontrolü yapar. Her onay audit log'a düşer.</p>
+        </div>
+        <div class="actions">
+          <button>Seçilenleri Onayla</button>
+          <button class="secondary">Toplu Düzenle</button>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="stat"><small>Bekleyen öneri</small><strong>8</strong></div>
+        <div class="stat"><small>Atanmamış mail</small><strong>2</strong></div>
+        <div class="stat"><small>Düşük güven</small><strong>3</strong></div>
+        <div class="stat"><small>Bugün onaylanan</small><strong>11</strong></div>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Onay Bekleyenler</h2>
+            <div class="filters">
+              <span class="chip active">Tümü</span>
+              <span class="chip">Mail</span>
+              <span class="chip">AI</span>
+              <span class="chip">Düşük güven</span>
+            </div>
+          </div>
+          <div class="suggestions">
+            <article class="suggestion">
+              <div class="suggestion-top">
+                <div>
+                  <h3>KOSGEB onay maili rapora işlensin</h3>
+                  <p>ABC Teknoloji için gelen mailden süreç kalemi önerisi çıkarıldı.</p>
+                </div>
+                <span class="badge amber">%88 güven</span>
+              </div>
+              <div class="suggestion-body">
+                <div class="field"><small>Müşteri</small><strong>ABC Teknoloji A.Ş.</strong></div>
+                <div class="field"><small>Hedef Rapor</small><strong>Mayıs 2026 primary</strong></div>
+                <div class="field"><small>Kategori</small><strong>KOSGEB</strong></div>
+                <div class="field"><small>Durum</small><strong>Değerlendirmede</strong></div>
+              </div>
+              <div class="actions">
+                <button>Onayla</button>
+                <button class="secondary">Düzenle</button>
+                <button class="red">Reddet</button>
+              </div>
+            </article>
+
+            <article class="suggestion">
+              <div class="suggestion-top">
+                <div>
+                  <h3>Yıldız Makina raporu açılsın</h3>
+                  <p>Mayıs raporu yok. Önceki primary rapordan carry-forward öneriliyor.</p>
+                </div>
+                <span class="badge green">Güvenli</span>
+              </div>
+              <div class="suggestion-body">
+                <div class="field"><small>Müşteri</small><strong>Yıldız Makina Ltd.</strong></div>
+                <div class="field"><small>İşlem</small><strong>createReport + carry-forward</strong></div>
+                <div class="field"><small>Taşınacak kalem</small><strong>4 aktif süreç</strong></div>
+                <div class="field"><small>Snapshot</small><strong>Henüz alınmayacak</strong></div>
+              </div>
+              <div class="actions">
+                <button>Onayla</button>
+                <button class="secondary">Önce Gör</button>
+                <button class="red">İptal</button>
+              </div>
+            </article>
+          </div>
+        </article>
+
+        <aside class="panel">
+          <div class="panel-head"><h2>Son Audit</h2></div>
+          <div class="audit-list">
+            <div class="audit"><strong>addProcessItem</strong><span>ABC Teknoloji, KOSGEB satırı. Kaynak: mail stub. Actor: user approval.</span></div>
+            <div class="audit"><strong>createReport</strong><span>Yıldız Makina için Mayıs raporu oluşturuldu. Kaynak: UI.</span></div>
+            <div class="audit"><strong>generate_docx</strong><span>Nova Yazılım Nisan raporu tekrar indirildi. Snapshot değişmedi.</span></div>
+            <div class="audit"><strong>updateEarning</strong><span>TÜBİTAK 1507 tutarı güncellendi. Before/after JSON saklandı.</span></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

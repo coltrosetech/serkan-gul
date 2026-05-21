@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mockup 03 - Sade Müşteri Rapor Akışı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #173560;
+      --blue: #2e5ba8;
+      --gold: #e8a020;
+      --bg: #f4f7fc;
+      --panel: #ffffff;
+      --line: #dce4f0;
+      --text: #1f2937;
+      --muted: #6d788a;
+      --green: #217a58;
+      --amber: #b87512;
+      --red: #b94b4b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .top {
+      background: var(--navy);
+      color: #fff;
+      padding: 20px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .top nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .top a {
+      color: #dce7f6;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 11px;
+      border-radius: 10px;
+    }
+
+    .top a.active {
+      background: rgba(255,255,255,0.13);
+      color: #fff;
+    }
+
+    .wrap {
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+
+    .hero p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: "Poppins", sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--navy);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid var(--line);
+    }
+
+    button.gold {
+      background: var(--gold);
+      color: #322405;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.2fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .panel-head span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .content {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfdff;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .info-row strong {
+      color: var(--text);
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--navy);
+      background: #eaf1ff;
+      white-space: nowrap;
+    }
+
+    .badge.green { color: var(--green); background: #eaf8f2; }
+    .badge.amber { color: var(--amber); background: #fff5df; }
+    .badge.red { color: var(--red); background: #fff0f0; }
+
+    .report-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .report {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+      background: #fff;
+    }
+
+    .report-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .report strong {
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .report p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    .mini-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-actions button {
+      padding: 8px 10px;
+      font-size: 11px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .event {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .date {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding-top: 2px;
+    }
+
+    .event-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px;
+      background: #fbfdff;
+    }
+
+    .event-card strong {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .event-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    .earnings {
+      display: grid;
+      gap: 10px;
+    }
+
+    .earning {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px;
+      background: #fbfdff;
+    }
+
+    .earning strong {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .earning span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .amount {
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .audit-note {
+      padding: 13px;
+      border-radius: 16px;
+      border: 1px solid #f0d99c;
+      background: #fff8e8;
+      color: #70500c;
+      font-size: 12px;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1120px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-actions { justify-content: flex-start; }
+      .top { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Serkan Gül Sistemi</div>
+    <nav>
+      <a href="#">Dashboard</a>
+      <a class="active" href="#">Müşteriler</a>
+      <a href="#">Raporlar</a>
+      <a href="#">Kazanımlar</a>
+      <a href="#">Denetim</a>
+      <a href="#">Ayarlar</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Aktif müşteri</div>
+        <h1>ABC Teknoloji A.Ş.</h1>
+        <p>Bilişim sektörü, KOSGEB ve TÜBİTAK süreçleri aktif. Son hareket bugün mail stub ile geldi.</p>
+      </div>
+      <div class="hero-actions">
+        <button>Yeni Rapor</button>
+        <button class="secondary">Müşteriyi Düzenle</button>
+        <button class="gold">Mayıs Raporuna Git</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <aside class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Müşteri Özeti</h2>
+            <span>Temel bilgiler</span>
+          </div>
+        </div>
+        <div class="content">
+          <div class="info-row"><span>Yetkili</span><strong>Ahmet Yılmaz</strong></div>
+          <div class="info-row"><span>E-posta</span><strong>ahmet@abc.com.tr</strong></div>
+          <div class="info-row"><span>Vergi No</span><strong>1234567890</strong></div>
+          <div class="info-row"><span>Durum</span><strong>Aktif</strong></div>
+          <div class="info-row"><span>Son aktivite</span><strong>Bugün</strong></div>
+          <div class="audit-note">AI veya mail kaynaklı her veri satırı kaynak badge'i ve audit kaydıyla görünür kalır.</div>
+        </div>
+      </aside>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Raporlar ve Süreç Akışı</h2>
+            <span>En güncel dönem üstte</span>
+          </div>
+          <button class="secondary">Tüm Raporlar</button>
+        </div>
+        <div class="content">
+          <div class="report-list">
+            <article class="report">
+              <div class="report-top">
+                <div>
+                  <strong>Mayıs 2026 Raporu</strong>
+                  <p>Primary rapor. 6 süreç kalemi, 5 sonraki adım, kazanımlar canlı.</p>
+                </div>
+                <span class="badge amber">Finalize değil</span>
+              </div>
+              <div class="mini-actions">
+                <button>Raporu Aç</button>
+                <button class="secondary">Önizle</button>
+                <button class="secondary">DOCX İndir</button>
+              </div>
+            </article>
+            <article class="report">
+              <div class="report-top">
+                <div>
+                  <strong>Nisan 2026 Raporu</strong>
+                  <p>Snapshot alınmış. Tekrar indirme aynı kazanım snapshot'ını kullanır.</p>
+                </div>
+                <span class="badge green">DOCX indi</span>
+              </div>
+              <div class="mini-actions">
+                <button class="secondary">Görüntüle</button>
+                <button class="secondary">Tekrar İndir</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="timeline">
+            <div class="event">
+              <div class="date">Bugün</div>
+              <div class="event-card">
+                <strong>KOSGEB onay maili işlendi</strong>
+                <p>Mail stub kaynağından süreç kalemi önerisi oluştu. Onay bekliyor.</p>
+              </div>
+            </div>
+            <div class="event">
+              <div class="date">12 Mayıs</div>
+              <div class="event-card">
+                <strong>TÜBİTAK değerlendirme notu eklendi</strong>
+                <p>Manuel kaynaklı güncelleme audit log'a kaydedildi.</p>
+              </div>
+            </div>
+            <div class="event">
+              <div class="date">3 Mayıs</div>
+              <div class="event-card">
+                <strong>Mayıs raporu açıldı</strong>
+                <p>Önceki primary rapordan aktif kalemler devredildi.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Kazanımlar</h2>
+            <span>Müşteri seviyesinde canlı liste</span>
+          </div>
+        </div>
+        <div class="content">
+          <div class="earnings">
+            <div class="earning">
+              <div>
+                <strong>KOSGEB İşletme Geliştirme</strong>
+                <span class="badge green">Onaylandı</span>
+              </div>
+              <div class="amount">₺500.000</div>
+            </div>
+            <div class="earning">
+              <div>
+                <strong>TÜBİTAK 1507</strong>
+                <span class="badge amber">Değerlendirmede</span>
+              </div>
+              <div class="amount">₺750.000</div>
+            </div>
+            <div class="earning">
+              <div>
+                <strong>Teknopark Muafiyeti</strong>
+                <span class="badge">Beklemede</span>
+              </div>
+              <div class="amount">Boş</div>
+            </div>
+          </div>
+          <button>Yeni Kazanım Ekle</button>
+          <button class="secondary">Kazanım Geçmişi</button>
+        </div>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>
